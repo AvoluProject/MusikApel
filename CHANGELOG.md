@@ -2,29 +2,29 @@
 
 All notable project changes are recorded here. The Indonesian section follows each release entry.
 
-## [Unreleased] — Visual milestone 2
+## [0.2.0] — Home and navigation redesign
 
-### Planned / Rencana
+### Added / Ditambahkan
 
-The next update is planned as one coordinated batch of six visual work packages, followed by one full cloud build:
-1. Rebuild Home / Listen Now content hierarchy.
-2. Introduce the five-section iOS 18 navigation model.
-3. Add the frosted bottom surface and floating now-playing bubble.
-4. Replace the Speed dial grid with editorial music rows and carousels.
-5. Refine mini-player artwork, controls, typography, spacing, safe areas, and scrolling.
-6. Unify icons, shape language, and motion across the Home experience.
+1. **Listen Now Home identity:** the Home app bar now uses the localized Listen Now label / App bar Home sekarang memakai label Dengarkan yang sudah diterjemahkan.
+2. **Top Picks carousel:** the mobile Speed dial tile grid is replaced with a horizontal artwork carousel, while retaining the existing item click and long-press handlers / Grid Speed dial di mobile diganti carousel artwork horizontal tanpa menghilangkan aksi klik dan long-press.
+3. **Wrapped placement:** the Wrapped promotion moves below Home recommendations instead of occupying the first prominent slot / Banner Wrapped dipindahkan ke bawah rekomendasi Home.
+4. **Five navigation destinations:** Listen Now, Browse, Radio, Library, and Search / Lima tujuan navigasi: Dengarkan, Telusuri, Radio, Koleksi, dan Cari.
+5. **Existing functional Browse routes:** Browse and Radio tabs reuse the existing Browse screen and browse view model instead of introducing placeholder screens / Tab Browse dan Radio menggunakan layar Browse dan view model yang sudah ada, bukan layar kosong.
+6. **Translucent bottom dock:** refined spacing, a soft border, and a lighter dock surface / Dock bawah dengan jarak lebih rapi, border halus, dan permukaan lebih ringan.
+7. **Floating mini-player bubble:** more separation from the dock, rounder corners, and reduced height / Mini-player memiliki jarak lebih jelas dari dock, sudut lebih bulat, dan tinggi lebih ringkas.
+8. **Home spacing and hierarchy:** added more breathing room between recommendation shelves / Menambah ruang antarbagian rekomendasi Home.
 
-These are planned and are not implemented yet.
+### Build
 
-Update berikutnya direncanakan sebagai satu batch berisi enam kelompok pekerjaan visual, lalu satu cloud build penuh:
-1. Membangun ulang hierarki konten Home / Listen Now.
-2. Menerapkan navigasi lima bagian seperti struktur iOS 18.
-3. Membuat dock bawah frosted glass dan bubble Now Playing.
-4. Mengganti grid Speed dial dengan baris editorial musik dan carousel.
-5. Merapikan artwork, kontrol, tipografi, jarak, safe area, dan scroll mini-player.
-6. Menyatukan ikon, bentuk, dan motion di seluruh Home.
+- This batch is configured to run the full Android verification and debug APK build on GitHub Actions / Batch ini dikonfigurasi untuk menjalankan verifikasi Android penuh dan build APK debug melalui GitHub Actions.
+- Build outcome will be recorded in the Actions history after the workflow completes / Hasil build dicatat di riwayat Actions setelah workflow selesai.
 
-Semua poin di atas masih rencana, belum diterapkan.
+### Remaining work / Pekerjaan lanjutan
+
+- Full Now Playing layout and synchronized lyrics presentation still need more detailed visual refinement / Tampilan Now Playing penuh dan presentasi lirik tersinkron masih perlu penyempurnaan visual.
+- Library, Search, album, artist, queue, loading, and empty states still need a screen-by-screen comparison / Koleksi, Cari, album, artis, antrean, loading, dan empty state masih perlu dibandingkan satu per satu.
+- Visual progress is an estimate, not an automated pixel-match measurement / Persentase visual merupakan estimasi, bukan hasil pengukuran pixel-match otomatis.
 
 ## [0.1.0] — Initial UI foundation
 
@@ -46,7 +46,7 @@ Semua poin di atas masih rencana, belum diterapkan.
 - GitHub Actions run [#3](https://github.com/AvoluProject/MusikApel/actions/runs/47515840726) completed successfully / Build GitHub Actions [#3](https://github.com/AvoluProject/MusikApel/actions/runs/47515840726) berhasil.
 - Debug APK artifact: `MusikApel-debug`, approximately 47.4 MB / Artifact APK debug: `MusikApel-debug`, sekitar 47,4 MB.
 
-### Known gaps / Kekurangan saat ini
+### Known gaps at 0.1.0 / Kekurangan pada 0.1.0
 
 - The Home screen still differs significantly from Apple Music on iOS 18 / Tampilan Home masih berbeda cukup jauh dari Apple Music iOS 18.
 - The three-tab navigation, Speed dial grid, large promo card, and opaque mini-player remain in the baseline screenshot / Navigasi tiga tab, grid Speed dial, banner besar, dan mini-player solid masih terlihat pada screenshot baseline.
