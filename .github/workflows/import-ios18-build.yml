@@ -1,8 +1,6 @@
 name: Import iOS 18 source and build APK
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
