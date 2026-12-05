@@ -2490,4 +2490,6 @@
     <string name="desktop_minimize_to_tray_desc">Menutup jendela akan memperkecil Metrolist ke tray</string>
     <string name="desktop_tray_toggle_on_click">Sembunyikan atau tampilkan saat klik di tray</string>
     <string name="desktop_tray_toggle_on_click_desc">Klik kiri ikon tray akan membuka atau menutup jendela Metrolist</string>
+    <string name="listen_now">Dengarkan</string>
+    <string name="top_picks">Pilihan utama</string>
 </resources>
