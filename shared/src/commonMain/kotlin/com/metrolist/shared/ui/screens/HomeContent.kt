@@ -87,6 +87,7 @@ import com.metrolist.shared.constants.gridCaptionHeight
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.artist_play_all
 import com.metrolist.shared.generated.resources.refreshing
+import com.metrolist.shared.generated.resources.top_picks
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.BrowseItem
@@ -221,6 +222,7 @@ fun HomeContent(
     header: (LazyListScope.(horizontalShelves: Boolean) -> Unit)? = null,
     shelfCache: HomeShelfCache? = null,
     onPlaySongs: ((List<SongItem>) -> Unit)? = null,
+    footer: (LazyListScope.(horizontalShelves: Boolean) -> Unit)? = null,
 ) {
     val activeSongId =
         remember(currentSongId) {
@@ -238,7 +240,7 @@ fun HomeContent(
             state = listState,
             modifier = Modifier.fillMaxSize().nestedScroll(paginationScrollConnection).desktopArrowScroll(listState),
             contentPadding = contentPadding,
-            verticalArrangement = Arrangement.spacedBy(if (isWide) 16.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (isWide) 18.dp else 12.dp),
         ) {
             header?.invoke(this, horizontalShelves)
 
@@ -267,6 +269,8 @@ fun HomeContent(
                 speedDialSurpriseAtEndOfFirstPage = speedDialSurpriseAtEndOfFirstPage,
                 isWide = isWide,
             )
+
+            footer?.invoke(this, horizontalShelves)
 
             if (uiState.isContentLoading || uiState.isLoadingMore) {
                 item(key = "home_content_loading") {
@@ -977,27 +981,74 @@ private fun HomeSpeedDialShelf(
     isWide: Boolean = false,
 ) {
     val horizontalPadding = if (isWide) 24.dp else 16.dp
-    val gridState = rememberLazyGridState()
-    DesktopHorizontalScrollControls(gridState) {
-        SpeedDialGrid(
-            items = shelf.items,
-            pinnedIds = shelf.speedDialPinnedIds ?: emptyList(),
-            surprisePinned = shelf.speedDialSurprisePinned ?: false,
-            onItemClick = onItemClick,
-            onShowSpeedDialMenu = onShowSpeedDialMenu,
-            onShowSpeedDialSecondaryMenu = onShowSpeedDialSecondaryMenu,
-            onShowSurpriseMenu = onShowSurpriseMenu,
-            onShowSurpriseSecondaryMenu = onShowSurpriseSecondaryMenu,
-            currentSongId = currentSongId,
-            isPlaying = isPlaying,
-            isItemEnabled = isItemEnabled,
-            isLandscape = isLandscape,
-            surpriseAtEndOfFirstPage = speedDialSurpriseAtEndOfFirstPage,
-            modifier = if (isLandscape) Modifier else Modifier.padding(horizontal = horizontalPadding),
-            contentPadding = if (isLandscape) PaddingValues(horizontal = horizontalPadding) else PaddingValues(0.dp),
-            landscapeMaxItemSize = if (isWide) 170.dp else 136.dp,
-            gridState = gridState,
-        )
+    if (isWide) {
+        val gridState = rememberLazyGridState()
+        DesktopHorizontalScrollControls(gridState) {
+            SpeedDialGrid(
+                items = shelf.items,
+                pinnedIds = shelf.speedDialPinnedIds ?: emptyList(),
+                surprisePinned = shelf.speedDialSurprisePinned ?: false,
+                onItemClick = onItemClick,
+                onShowSpeedDialMenu = onShowSpeedDialMenu,
+                onShowSpeedDialSecondaryMenu = onShowSpeedDialSecondaryMenu,
+                onShowSurpriseMenu = onShowSurpriseMenu,
+                onShowSurpriseSecondaryMenu = onShowSurpriseSecondaryMenu,
+                currentSongId = currentSongId,
+                isPlaying = isPlaying,
+                isItemEnabled = isItemEnabled,
+                isLandscape = isLandscape,
+                surpriseAtEndOfFirstPage = speedDialSurpriseAtEndOfFirstPage,
+                modifier = Modifier,
+                contentPadding = PaddingValues(horizontal = horizontalPadding),
+                landscapeMaxItemSize = 170.dp,
+                gridState = gridState,
+            )
+        }
+    } else {
+        val listState = rememberLazyListState()
+        val flingBehavior = rememberGalleryFlingBehavior()
+        val itemWidth = 156.dp
+        val artworkSize = 148.dp
+        DesktopHorizontalScrollControls(listState) {
+            LazyRow(
+                state = listState,
+                contentPadding = PaddingValues(horizontal = horizontalPadding),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                flingBehavior = flingBehavior,
+                modifier = Modifier.fillMaxWidth().carouselScroll(listState, flingBehavior),
+            ) {
+                itemsIndexed(
+                    items = shelf.items,
+                    key = { index, item -> item.homeKey(shelf.key, index) },
+                    contentType = { _, _ -> HomeShelfStyle.SPEED_DIAL },
+                ) { _, item ->
+                    CarouselItem(
+                        item = item,
+                        itemWidth = itemWidth,
+                        imageSize = artworkSize,
+                        isWide = false,
+                        isItemEnabled = isItemEnabled,
+                        onItemClick = onItemClick,
+                        onItemLongClick = onShowSpeedDialMenu,
+                        onArtistClick = null,
+                        onAlbumClick = null,
+                        onPlayAlbum = null,
+                        currentSongId = currentSongId,
+                        isPlaying = isPlaying,
+                    )
+                }
+                if (onShowSurpriseMenu != null) {
+                    item(key = "${shelf.key}_surprise") {
+                        TextButton(
+                            onClick = onShowSurpriseMenu,
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                        ) {
+                            Text(shuffleLabel)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
