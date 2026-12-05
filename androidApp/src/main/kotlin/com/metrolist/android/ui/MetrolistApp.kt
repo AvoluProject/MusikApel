@@ -353,10 +353,10 @@ import com.metrolist.shared.ui.navigation.LocalNavVisibilityScope
 import com.metrolist.shared.ui.navigation.LocalNavigationContainerState
 import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
-import com.metrolist.shared.ui.navigation.NavSharedTransitionLayout
-import com.metrolist.shared.ui.navigation.NavigationDestination
 import com.metrolist.shared.ui.navigation.MusikApelBrowseRoute
 import com.metrolist.shared.ui.navigation.MusikApelRadioRoute
+import com.metrolist.shared.ui.navigation.NavSharedTransitionLayout
+import com.metrolist.shared.ui.navigation.NavigationDestination
 import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.currentAdaptiveLayout
@@ -881,9 +881,9 @@ fun MetrolistApp(
         LaunchedEffect(navigationState.topLevelRoute, currentRoute) {
             if (
                 currentRoute in topLevelScreens ||
-                    currentRoute == Screen.Search ||
-                    currentRoute == MusikApelBrowseRoute ||
-                    currentRoute == MusikApelRadioRoute
+                currentRoute == Screen.Search ||
+                currentRoute == MusikApelBrowseRoute ||
+                currentRoute == MusikApelRadioRoute
             ) {
                 topAppBarScrollBehavior.state.resetHeightOffset()
             }
@@ -1649,8 +1649,8 @@ fun MetrolistApp(
                                                     }
                                                     if (
                                                         displayedTopBarRoute != Screen.Home &&
-                                                            Settings.shared.listenTogetherEnabled &&
-                                                            Screen.ListenTogether !in railScreens
+                                                        Settings.shared.listenTogetherEnabled &&
+                                                        Screen.ListenTogether !in railScreens
                                                     ) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
@@ -1982,8 +1982,7 @@ fun MetrolistApp(
                                                     } else {
                                                         Modifier
                                                     },
-                                                )
-                                                .semantics {
+                                                ).semantics {
                                                     customActions =
                                                         listOf(
                                                             CustomAccessibilityAction(stopPlaybackLabel) {
