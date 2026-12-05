@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Musik Apel soundmark</title>
+  <desc id="desc">An original music waveform mark in a rounded gradient square.</desc>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF526B"/>
+      <stop offset="1" stop-color="#D90F3D"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="54" y1="78" x2="202" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE5EA"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="66" fill="#151515"/>
+  <rect x="18" y="18" width="220" height="220" rx="58" fill="url(#bg)"/>
+  <path d="M57 139V119c0-10 8-18 18-18s18 8 18 18v35c0 10 8 18 18 18s18-8 18-18V91c0-10 8-18 18-18s18 8 18 18v74c0 10 8 18 18 18s18-8 18-18v-34" fill="none" stroke="url(#wave)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="57" cy="157" r="8" fill="#FFFFFF" opacity=".94"/>
+  <circle cx="201" cy="131" r="8" fill="#FFFFFF" opacity=".94"/>
+</svg>
