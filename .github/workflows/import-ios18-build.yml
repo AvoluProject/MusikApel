@@ -29,19 +29,13 @@ jobs:
           set -euo pipefail
           git clone --depth 1 --recurse-submodules --shallow-submodules --single-branch --branch musik-apel/ios18-rebuild \
             https://github.com/AvoluProject/Metrolist.git "$RUNNER_TEMP/musik-apel-source"
-          rsync -a --delete --exclude='.git' "$RUNNER_TEMP/musik-apel-source/" ./
+          # Keep this repository's import workflow intact. Workflow files from the source
+          # are installed separately through the repository integration, not by GITHUB_TOKEN.
+          rsync -a --delete --exclude='.git' --exclude='/.github/workflows/***' \
+            "$RUNNER_TEMP/musik-apel-source/" ./
 
           python3 - <<'PY'
           from pathlib import Path
-
-          workflow = Path(".github/workflows/build-android.yml")
-          text = workflow.read_text()
-          text = text.replace(
-              "branches: [musik-apel/ios18-rebuild]",
-              "branches: [main]",
-              1,
-          )
-          workflow.write_text(text)
 
           readme = Path("README.md")
           if readme.exists():
