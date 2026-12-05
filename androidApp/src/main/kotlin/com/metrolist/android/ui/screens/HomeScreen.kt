@@ -349,7 +349,16 @@ fun HomeScreen(
                                 modifier = Modifier.padding(top = 1.dp),
                             )
                         }
-                        item(key = "wrapped_card") {
+                    }
+                }
+            },
+            footer = {
+                if (!uiState.isLoading && uiState.error == null) {
+                    item(key = "wrapped_card") {
+                        Box(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
                             WrappedHomeCard(
                                 onClick = onNavigateToWrapped,
                                 onDismissed = { Toast.makeText(context, it, Toast.LENGTH_LONG).show() },
