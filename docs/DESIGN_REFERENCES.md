@@ -7,15 +7,15 @@ This document records the visual references used for the iOS 18-inspired directi
 1. [AppleInsider: Apple Music iOS 26 vs iOS 18](https://appleinsider.com/inside/apple-music/vs/apple-music-ios-26-vs-ios-18-automix-liquid-glass-and-lyrics-in-your-language) — documents the iOS 18 frosted bottom navigation area and the separate now-playing bubble above it, and contrasts those elements with the later iOS 26 glass treatment.
 2. [Apple Support: Get personalized recommendations in Music on iPhone](https://support.apple.com/guide/iphone/get-personalized-recommendations-iph2b1748696/ios) — visual reference for Home recommendations, personalized picks, recently played content, and the mini-player.
 
-## Comparison checklist for the next milestone
+## Reference points applied in update 0.2.0
 
-- Large Home / Listen Now heading and compact profile action.
-- Music-first sections such as Top Picks and Recently Played.
-- Five navigation destinations: Listen Now, Browse, Radio, Library, and Search.
-- Frosted bottom navigation surface with a floating now-playing bubble.
-- Album and playlist artwork shown in deliberate rows or carousels.
-- Clear hierarchy between Home content, mini-player, and bottom navigation.
+- Home app-bar identity now uses Listen Now / Dengarkan.
+- Speed dial is presented as a horizontal Top Picks artwork carousel.
+- Navigation exposes five destinations: Listen Now, Browse, Radio, Library, and Search.
+- The bottom dock uses a translucent surface, soft border, and consistent icon/label alignment.
+- The mini-player is separated from the dock as a rounded bubble above it.
+- The Wrapped card is moved below the primary recommendation shelves.
 
 ## Baseline review
 
-The user-provided baseline screenshot has a “Beranda” title, mood chips, a large Wrapped promotion, a three-column “Speed dial” grid, a large opaque mini-player card, and three navigation destinations. This differs from the iOS 18 reference in both information hierarchy and bottom navigation composition. The next update should correct the Home structure and persistent bottom controls before polishing small details.
+The user-provided baseline screenshot has a “Beranda” title, mood chips, a large Wrapped promotion, a three-column “Speed dial” grid, a large opaque mini-player card, and three navigation destinations. This differs from the iOS 18 reference in both information hierarchy and bottom navigation composition. Update 0.2.0 addresses the Home recommendation grid and persistent bottom controls. The next comparison pass should focus on the full Now Playing screen, lyrics, Library, Search, and detail pages.
