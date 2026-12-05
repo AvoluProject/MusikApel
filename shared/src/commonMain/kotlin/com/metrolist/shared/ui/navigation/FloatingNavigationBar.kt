@@ -49,8 +49,8 @@ import com.metrolist.shared.ui.components.focusOutline
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
-private val FloatingBarHeight = 66.dp
-private val FloatingBarCornerRadius = 20.dp
+private val FloatingBarHeight = 70.dp
+private val FloatingBarCornerRadius = 24.dp
 
 @Composable
 internal fun <T> FloatingNavigation(
@@ -107,18 +107,19 @@ private fun <T> FloatingNavigationBar(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(ShortNavigationBarDefaults.windowInsets)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth().height(FloatingBarHeight),
             shape = RoundedCornerShape(FloatingBarCornerRadius),
-            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.96f),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = 8.dp,
+            shadowElevation = 10.dp,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)),
         ) {
             Row(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 5.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 5.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 orderedItems.forEach { item ->
@@ -152,10 +153,10 @@ private fun <T> FloatingNavigationItem(
 
     Column(
         modifier = modifier
-            .height(58.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .height(60.dp)
+            .clip(RoundedCornerShape(17.dp))
             .background(indicator)
-            .focusOutline(RoundedCornerShape(14.dp))
+            .focusOutline(RoundedCornerShape(17.dp))
             .selectable(
                 selected = selected,
                 onClick = onClick,
@@ -171,7 +172,7 @@ private fun <T> FloatingNavigationItem(
             imageVector = if (selected) item.selectedIcon else item.icon,
             contentDescription = null,
             tint = contentColor,
-            modifier = Modifier.size(21.dp),
+            modifier = Modifier.size(22.dp),
         )
         Text(
             text = item.label,
