@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: musik-apel-cloud-build
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   android-debug:
@@ -43,6 +43,7 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_collect_android_apks.py'
 
       - name: Build and verify debug APK
+        timeout-minutes: 30
         shell: bash
         run: |
           set -euo pipefail
@@ -53,7 +54,8 @@ jobs:
             :androidApp:ktlintCheck \
             :androidApp:assembleDebug \
             --no-daemon \
-            --max-workers=4 \
+            --max-workers=3 \
+            --no-configuration-cache \
             "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
 
       - name: Upload debug APK
