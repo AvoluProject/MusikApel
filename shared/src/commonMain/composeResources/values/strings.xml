@@ -8,8 +8,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Bottom navigation -->
     <!-- Translators: Label for app name in the multiple app screens. -->
-    <string name="app_name" translatable="false">Metrolist</string>
-    <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
+    <string name="app_name" translatable="false">Musik Apel</string>
+    <string name="account_menu_license" translatable="false">Open source · GPL-3.0</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
     <string name="home">Home</string>
@@ -3603,7 +3603,7 @@
     <!-- Translators: Label for user icon in the account menu. -->
     <string name="account_user_icon">User</string>
     <!-- Translators: Heading for menu in the account menu. %1$s is the app version. -->
-    <string name="account_menu_title" translatable="false">Metrolist-KMP (%1$s)</string>
+    <string name="account_menu_title" translatable="false">Musik Apel · %1$s</string>
     <!-- Translators: Label for not signed in in the account menu. -->
     <!-- Translators: Progress or status message for logging out; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Confirmation prompt for logging out in the account menu and integration settings (Discord, Last.fm, and ListenBrainz). -->
@@ -5759,7 +5759,7 @@
     <string name="discord_example_song_title" translatable="false">Never Gonna Give You Up</string>
     <string name="discord_example_artist_name" translatable="false">Rick Astley</string>
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Musik Apel Replay</string>
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">You pressed play.</string>
     <string name="wrapped_time_heading">Time well spent</string>
@@ -5853,4 +5853,5 @@
     <string name="linux_audio_legacy_fallback">Metrolist uses PipeWire for audio on Linux. PipeWire is unavailable, so playback is using the legacy audio output. PulseAudio users can keep listening or switch to PipeWire.</string>
     <string name="listen_now">Listen Now</string>
     <string name="top_picks">Top Picks</string>
+    <string name="new">New</string>
 </resources>

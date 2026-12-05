@@ -49,8 +49,8 @@ import com.metrolist.shared.ui.components.focusOutline
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
-private val FloatingBarHeight = 70.dp
-private val FloatingBarCornerRadius = 24.dp
+private val FloatingBarHeight = 68.dp
+private val FloatingBarCornerRadius = 28.dp
 
 @Composable
 internal fun <T> FloatingNavigation(
@@ -112,10 +112,10 @@ private fun <T> FloatingNavigationBar(
         Surface(
             modifier = Modifier.fillMaxWidth().height(FloatingBarHeight),
             shape = RoundedCornerShape(FloatingBarCornerRadius),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.84f),
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = 10.dp,
-            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f)),
         ) {
             Row(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 5.dp),
@@ -143,7 +143,7 @@ private fun <T> FloatingNavigationItem(
     modifier: Modifier = Modifier,
 ) {
     val indicator by animateColorAsState(
-        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f) else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
+        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f) else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
         label = "appleTabIndicator",
     )
     val contentColor by animateColorAsState(
@@ -153,10 +153,10 @@ private fun <T> FloatingNavigationItem(
 
     Column(
         modifier = modifier
-            .height(60.dp)
-            .clip(RoundedCornerShape(17.dp))
+            .height(58.dp)
+            .clip(RoundedCornerShape(18.dp))
             .background(indicator)
-            .focusOutline(RoundedCornerShape(17.dp))
+            .focusOutline(RoundedCornerShape(18.dp))
             .selectable(
                 selected = selected,
                 onClick = onClick,

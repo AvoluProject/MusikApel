@@ -35,12 +35,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.browse
 import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.listen_now
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.mysterious_fourth_tab
+import com.metrolist.shared.generated.resources.new
 import com.metrolist.shared.generated.resources.radio
 import com.metrolist.shared.generated.resources.recognize_nearby_music
 import com.metrolist.shared.generated.resources.search
@@ -76,7 +76,7 @@ val Screen.labelRes: StringResource?
             Screen.Home -> Res.string.listen_now
             Screen.Library -> Res.string.filter_library
             Screen.Search -> Res.string.search
-            is Screen.Browse -> if (browseId == MUSIK_APEL_RADIO_ID) Res.string.radio else Res.string.browse
+            is Screen.Browse -> if (browseId == MUSIK_APEL_RADIO_ID) Res.string.radio else Res.string.new
             Screen.EasterEgg -> Res.string.mysterious_fourth_tab
             Screen.Settings -> Res.string.settings
             Screen.History -> Res.string.menu_history

@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.3.0] — Full-screen iOS 18 design-system pass
+
+### Added / Ditambahkan
+- Five-tab navigation follows iOS 18: Listen Now, New, Radio, Library, and Search / Nama lima tab mengikuti iOS 18.
+- Floating translucent dock is the fresh-install default / Dock translusen menjadi default instalasi baru.
+- New uses its localized page title while retaining live browse data / Tab Baru memakai judul terjemahan dan tetap memakai data browse aktif.
+- MiniPlayer artwork uses a rounded-square treatment, translucent surface, and subtle border / Artwork MiniPlayer memakai kotak membulat, permukaan translusen, dan garis tepi halus.
+- Typography tracking and shared surface radii refined across the app / Tracking tipografi dan radius permukaan bersama dirapikan lintas layar.
+- Fresh-install theme defaults use the Musik Apel red seed rather than wallpaper Material You colors / Tema instalasi baru memakai warna merah Musik Apel, bukan warna wallpaper Material You.
+- Visible app identity and product version updated to Musik Apel 0.3.0 / Identitas aplikasi dan versi produk diperbarui.
+
+### Preserved / Dipertahankan
+- Playback service, audio focus, queue, caching, retries, and audio routing / Service playback, audio focus, antrean, cache, retry, dan audio routing.
+- Synced lyric timing, word highlighting, translation, romanization, and seeking / Timing lirik, sorotan kata, terjemahan, romanisasi, dan seek.
+- Existing screen actions and their underlying state / view-model paths / Aksi layar dan alur state / view-model tetap dipertahankan.
+
+### Verification
+- One full cloud build is triggered for this complete batch. The APK is only available after compile, verification, and artifact upload pass / Satu cloud build penuh dijalankan untuk batch ini. APK baru tersedia setelah compile, verifikasi, dan upload artifact lolos.
+
+
 All notable project changes are recorded here. The Indonesian section follows each release entry.
 
 ## [0.2.0] — Home and navigation redesign

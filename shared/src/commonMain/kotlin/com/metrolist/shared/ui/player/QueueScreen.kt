@@ -193,7 +193,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 
 private val queueHorizontalInset = 12.dp
 private val queueItemGap = 4.dp
-private val queueItemShape = RoundedCornerShape(12.dp)
+private val queueItemShape = RoundedCornerShape(14.dp)
 
 sealed class QueueEvent {
     data class PlayTrack(

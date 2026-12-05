@@ -23,6 +23,8 @@ import com.metrolist.android.utils.startActivitySafely
 import com.metrolist.android.viewmodels.BrowseViewModel
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.error
+import com.metrolist.shared.generated.resources.new
+import com.metrolist.shared.generated.resources.radio
 import com.metrolist.shared.generated.resources.share_album
 import com.metrolist.shared.generated.resources.share_song
 import com.metrolist.shared.model.AlbumItem
@@ -34,6 +36,8 @@ import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.isLikedAsState
+import com.metrolist.shared.ui.navigation.MUSIK_APEL_BROWSE_ID
+import com.metrolist.shared.ui.navigation.MUSIK_APEL_RADIO_ID
 import com.metrolist.shared.ui.screens.BrowseContent
 import com.metrolist.shared.utils.ShareUrls
 import kotlinx.coroutines.launch
@@ -72,7 +76,12 @@ fun BrowseScreen(
     val currentSong = playerConnection?.currentSong?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(null) }
     val isPlaying = playerConnection?.isPlaying?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val pageTitle = page.title ?: title
+    val pageTitle =
+        when (browseId) {
+            MUSIK_APEL_BROWSE_ID -> stringResource(Res.string.new)
+            MUSIK_APEL_RADIO_ID -> stringResource(Res.string.radio)
+            else -> page.title ?: title
+        }
     val songs = page.sections.flatMap { it.items }.filterIsInstance<SongItem>()
     // Song-only pages get the same Play and Shuffle row as expanded Home shelves.
     val showSongActions = songs.isNotEmpty() && page.sections.all { section -> section.items.all { it is SongItem } }

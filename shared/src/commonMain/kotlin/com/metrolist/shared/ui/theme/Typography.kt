@@ -80,7 +80,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 fontSize = 32.sp,
                 localeList = localeList,
                 lineHeight = 40.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.6).sp,
             ),
         headlineMedium =
             TextStyle(
@@ -89,7 +89,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 fontSize = 28.sp,
                 localeList = localeList,
                 lineHeight = 36.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.4).sp,
             ),
         headlineSmall =
             TextStyle(
@@ -98,7 +98,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 fontSize = 24.sp,
                 localeList = localeList,
                 lineHeight = 32.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.2).sp,
             ),
         titleLarge =
             TextStyle(
@@ -107,7 +107,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 localeList = localeList,
                 fontSize = 22.sp,
                 lineHeight = 28.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.2).sp,
             ),
         titleMedium =
             TextStyle(
@@ -116,7 +116,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 fontSize = 16.sp,
                 localeList = localeList,
                 lineHeight = 24.sp,
-                letterSpacing = 0.15.sp,
+                letterSpacing = 0.sp,
             ),
         titleSmall =
             TextStyle(
@@ -143,7 +143,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 fontSize = 14.sp,
                 localeList = localeList,
                 lineHeight = 20.sp,
-                letterSpacing = 0.25.sp,
+                letterSpacing = 0.1.sp,
             ),
         bodySmall =
             TextStyle(
@@ -152,7 +152,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 fontSize = 12.sp,
                 localeList = localeList,
                 lineHeight = 16.sp,
-                letterSpacing = 0.4.sp,
+                letterSpacing = 0.2.sp,
             ),
         labelLarge =
             TextStyle(
