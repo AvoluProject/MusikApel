@@ -635,6 +635,7 @@ internal fun DefaultHomeShelf(
             HomeShelfStyle.SPEED_DIAL -> {
                 HomeSpeedDialShelf(
                     shelf,
+                    shuffleLabel,
                     onSpeedDialItemClick ?: onItemClick,
                     onSpeedDialItemLongClick,
                     onSpeedDialItemSecondaryClick,
@@ -701,7 +702,7 @@ private fun HomeShelfHeader(
     val songs = shelf.items.filterIsInstance<SongItem>().filter(isItemEnabled)
     val isLibraryAlbums = shelf.headerAction == HomeShelfHeaderAction.LIBRARY && shelf.browseId?.startsWith("FEmusic_library") == true
     SectionTitle(
-        title = shelf.headerTitle ?: shelf.title,
+        title = if (shelf.style == HomeShelfStyle.SPEED_DIAL) stringResource(Res.string.top_picks) else shelf.headerTitle ?: shelf.title,
         label = shelf.label,
         thumbnailUrl = shelf.thumbnail,
         isArtistEndpoint = shelf.headerArtistId != null,
@@ -968,6 +969,7 @@ private fun GridShelfItem(
 @Composable
 private fun HomeSpeedDialShelf(
     shelf: HomeShelf,
+    shuffleLabel: String,
     onItemClick: (YTItem) -> Unit,
     onShowSpeedDialMenu: ((YTItem) -> Unit)?,
     onShowSpeedDialSecondaryMenu: ((YTItem) -> Unit)?,
