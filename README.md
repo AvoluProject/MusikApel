@@ -38,6 +38,23 @@ The project keeps the existing music playback foundation and concentrates develo
 - **Stay open:** document changes, preserve applicable notices, and make the project buildable by contributors.
 - **Batch expensive builds:** land a focused group of roughly five or six related UI changes, then run one full cloud build instead of compiling after every tiny edit.
 
+### First implementation batch: 10 tweak groups
+
+The first pass touched **10 application source files**, **2 app/build configuration files**, and the project README. The ten UI/UX tweak groups are:
+
+1. Unified floating bottom navigation foundation.
+2. Apple Music-inspired default accent color, while keeping dynamic and user palettes.
+3. Modern Player primary playback control styling.
+4. Slim Modern Player progress track.
+5. Compact mini-player surface and progress indicator.
+6. Modern Player artwork corner refinement on mobile.
+7. Player action row spacing and touch-target refinements.
+8. Lyrics typography refinement without changing synchronization timing.
+9. Shared shape-radius and motion defaults.
+10. Musik Apel app identity and initial cloud-build setup.
+
+This is the foundation only. It does not mean the Home screen or full app is pixel-perfect.
+
 ### Current state
 
 <sub>Visual progress is a human estimate, not an automated pixel-diff score.</sub>
@@ -144,6 +161,23 @@ Fondasi pemutaran musik yang sudah ada tetap dipertahankan. Pengembangan difokus
 - **Semua layar satu keluarga:** Beranda, Cari, Koleksi, album, artis, antrean, mini-player, dan Now Playing harus memakai sistem desain yang sama.
 - **Terbuka dan transparan:** dokumentasikan perubahan, pertahankan pemberitahuan lisensi, dan sediakan langkah build untuk kontributor.
 - **Build secara berkelompok:** kumpulkan sekitar lima atau enam perubahan UI yang saling berkaitan, lalu jalankan satu cloud build penuh. Tidak perlu kompilasi setiap perubahan kecil.
+
+### Batch implementasi pertama: 10 kelompok tweak
+
+Tahap pertama menyentuh **10 file source aplikasi**, **2 file konfigurasi aplikasi/build**, dan README proyek. Sepuluh kelompok perubahan UI/UX:
+
+1. Fondasi navigasi bawah mengambang yang menyatu.
+2. Warna aksen default terinspirasi Apple Music, tanpa menghapus palet dinamis dan pilihan pengguna.
+3. Gaya tombol kontrol pemutaran di Modern Player.
+4. Progress track Modern Player yang lebih tipis.
+5. Permukaan mini-player dan indikator progress yang lebih ringkas.
+6. Penyempurnaan radius artwork Modern Player di perangkat mobile.
+7. Jarak antar tombol dan area sentuh pada baris aksi player.
+8. Tipografi lirik, tanpa mengubah timing sinkronisasi.
+9. Radius bentuk dan motion default yang lebih konsisten.
+10. Identitas aplikasi Musik Apel dan konfigurasi awal cloud build.
+
+Ini baru fondasi. Bukan berarti Home atau seluruh aplikasi sudah pixel-perfect.
 
 ### Kondisi saat ini
 
