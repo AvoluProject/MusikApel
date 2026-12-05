@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.browse
 import com.metrolist.shared.generated.resources.filter_library
-import com.metrolist.shared.generated.resources.home
+import com.metrolist.shared.generated.resources.listen_now
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.mysterious_fourth_tab
