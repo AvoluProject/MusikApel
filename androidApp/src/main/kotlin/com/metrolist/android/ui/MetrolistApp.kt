@@ -2304,7 +2304,7 @@ private fun AppTitleWithUpdateWarning(
             text = title,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleLargeEmphasized,
         )
         if (showWarning) {
             Text(

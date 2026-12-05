@@ -184,7 +184,7 @@ sealed class Screen : NavKey {
 const val MUSIK_APEL_BROWSE_ID = "FEmusic_explore"
 const val MUSIK_APEL_RADIO_ID = "FEmusic_moods_and_genres"
 
-val MusikApelBrowseRoute = Screen.Browse(MUSIK_APEL_BROWSE_ID, title = "New")
+val MusikApelBrowseRoute = Screen.Browse(MUSIK_APEL_BROWSE_ID, title = "Browse")
 val MusikApelRadioRoute = Screen.Browse(MUSIK_APEL_RADIO_ID, title = "Radio")
 
 val Screen.navigationId: String?

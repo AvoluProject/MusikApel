@@ -57,23 +57,29 @@ This is the foundation only. It does not mean the Home screen or full app is pix
 
 ### Current state
 
-<sub>Visual progress is a manual estimate, not an automated pixel-match score.</sub>
+<sub>Visual progress is a human estimate, not an automated pixel-diff score.</sub>
 
 | Area | Current status |
 |---|---|
-| Home / Listen Now | Top Picks carousel in place; 25-screen audit now guides the full Home hierarchy |
-| Navigation | Five destinations: Listen Now, New, Radio, Library, Search |
-| Bottom dock and MiniPlayer | Translucent five-tab dock enabled by default; rounded-square album-art bubble |
-| Now Playing and lyrics | Modern controls and slim progress; lyric timing and word sync preserved |
-| Library, Search, album, artist, Radio, queue and timer | Existing data/view-model actions retained; shared typography and surface system refined |
-| App identity | Musik Apel labels and 0.3.0 product version |
-| Visual similarity estimate | **About 45%** |
+| Initial player and theme foundation | First pass implemented |
+| Home / Listen Now layout | First redesign pass: Top Picks carousel; Wrapped moved below recommendations |
+| iOS 18 five-tab navigation | Implemented: Listen Now, Browse, Radio, Library, Search |
+| Frosted bottom dock and floating mini-player bubble | Implemented: translucent dock and separate rounded player bubble |
+| Full Now Playing and lyrics presentation | Still needs deeper refinement |
+| Visual similarity estimate | **About 36%** |
 
-Update 0.3.0 is a full-screen design-system pass based on the 25 supplied screenshots. Those images are the current app screen inventory, not Apple reference images. Official iOS 18 references are documented in [Design References](docs/DESIGN_REFERENCES.md).
+The current baseline screenshot still shows an Android-style Home page: a “Beranda” header, mood chips, a large Wrapped banner, a three-column “Speed dial” tile grid, an opaque mini-player card, and three bottom tabs. That is useful as a starting point, but it is **not yet close to the iOS 18 reference**.
 
-The update applies one visual language across Home, New, Radio, Library, Search, Now Playing, lyrics, queue, artist/album pages, account, statistics, integrations, and Appearance. Existing playback, queue, lyrics timing, and screen actions stay on their original state and view-model paths.
+Update 0.2.0 applies the first large Home/navigation batch:
 
-The app uses its own project mark and system fonts; no Apple logo or proprietary Apple artwork is bundled. It is inspired by Apple Music on iOS 18 and is not affiliated with Apple.
+1. Home is labelled “Listen Now” and retains the existing personalized feed.
+2. The Speed dial grid becomes a horizontal Top Picks artwork carousel while preserving item clicks and long-press actions.
+3. The Wrapped card is moved below the recommendation shelves so it no longer dominates the first screen.
+4. The bottom navigation now exposes Listen Now, Browse, Radio, Library, and Search. Browse and Radio reuse the existing Browse screen and repository.
+5. The bottom dock uses a lighter translucent surface, a fine border, and more compact tab proportions.
+6. The mini-player receives more breathing room above the dock and a more rounded, floating-bubble presentation.
+
+The iOS 18 reference notes are documented in [Design References](docs/DESIGN_REFERENCES.md). In particular, the iOS 18 bottom area uses a frosted bar with a now-playing bubble above it, rather than the current three-tab bar and large opaque player card. See the [iOS 18 comparison](https://appleinsider.com/inside/apple-music/vs/apple-music-ios-26-vs-ios-18-automix-liquid-glass-and-lyrics-in-your-language) and [Apple's Music Home guide](https://support.apple.com/guide/iphone/get-personalized-recommendations-iph2b1748696/ios).
 
 ### Build it yourself
 
@@ -116,7 +122,7 @@ A debug APK is intended for testing. It is not a signed production release.
 
 The workflow supports manual runs, version tags beginning with `v`, and pushes to `main`. To avoid repeated expensive builds, group related UI work into one batch and push or merge it as one commit.
 
-The latest successful baseline build is available in [GitHub Actions run #7](https://github.com/AvoluProject/MusikApel/actions/runs/47522206558). Its `musik-apel-debug-7` artifact is about 47.4 MB and is retained by GitHub for a limited period.
+The latest successful baseline build is available in [GitHub Actions run #3](https://github.com/AvoluProject/MusikApel/actions/runs/47515840726). Its `MusikApel-debug` artifact is about 47.4 MB and is retained by GitHub for a limited period.
 
 ### Contributing
 
@@ -175,23 +181,29 @@ Ini baru fondasi. Bukan berarti Home atau seluruh aplikasi sudah pixel-perfect.
 
 ### Kondisi saat ini
 
-<sub>Progres visual adalah estimasi manual, bukan skor pixel-match otomatis.</sub>
+<sub>Persentase visual adalah estimasi manual, bukan hasil pengukuran pixel-diff otomatis.</sub>
 
-| Area | Status saat ini |
+| Area | Status |
 |---|---|
-| Home / Dengarkan | Carousel Pilihan Utama sudah diterapkan; audit 25 layar menjadi panduan hierarki Home |
-| Navigasi | Lima tujuan: Dengarkan, Baru, Radio, Koleksi, Cari |
-| Dock bawah dan MiniPlayer | Dock translusen lima tab aktif secara default; bubble artwork kotak membulat |
-| Now Playing dan lirik | Kontrol Modern dan progress tipis; timing dan sinkronisasi lirik dipertahankan |
-| Koleksi, Cari, album, artis, Radio, antrean, dan timer | Aksi data/view-model tetap dipertahankan; tipografi dan permukaan bersama dirapikan |
-| Identitas aplikasi | Label Musik Apel dan versi produk 0.3.0 |
-| Estimasi kemiripan visual | **Sekitar 45%** |
+| Fondasi awal player dan tema | Sudah diterapkan pada tahap pertama |
+| Susunan Home / Listen Now | Perlu didesain ulang secara besar |
+| Navigasi lima tab iOS 18 | Belum diterapkan |
+| Dock bawah frosted glass dan mini-player bubble | Belum diterapkan |
+| Now Playing dan tampilan lirik penuh | Masih perlu disempurnakan |
+| Estimasi kemiripan visual | **Sekitar 36%** |
 
-Update 0.3.0 adalah pembaruan sistem desain lintas layar berdasarkan 25 screenshot yang kamu kirim. Screenshot tersebut menjadi inventaris layar aplikasi saat ini, bukan gambar referensi Apple. Referensi resmi iOS 18 dicatat di [Design References](docs/DESIGN_REFERENCES.md).
+Screenshot baseline saat ini masih memperlihatkan Beranda bergaya Android: judul “Beranda”, chip suasana, banner Wrapped besar, grid tiga kolom “Speed dial”, mini-player berbentuk kartu solid, dan tiga tab bawah. Ini bisa menjadi titik awal, tetapi **belum mendekati referensi iOS 18**.
 
-Pembaruan ini menerapkan satu bahasa visual pada Home, Baru, Radio, Koleksi, Cari, Now Playing, lirik, antrean, halaman artis/album, akun, statistik, integrasi, dan Appearance. Mesin pemutaran, antrean, timing lirik, serta aksi layar tetap memakai alur state dan view-model aslinya.
+Milestone visual berikutnya direncanakan sebagai satu batch terpadu:
 
-Aplikasi memakai logo proyek dan font sistem sendiri. Tidak ada logo Apple atau artwork proprietary Apple yang disertakan. Antarmuka terinspirasi Apple Music iOS 18 dan bukan produk resmi atau afiliasi Apple.
+1. Bangun ulang Home dengan judul besar “Listen Now”, tombol profil, rekomendasi personal, dan konten yang baru diputar.
+2. Ganti navigasi tiga tab menjadi lima bagian: Listen Now, Browse, Radio, Library, dan Search.
+3. Buat permukaan navigasi bawah frosted glass dan bubble Now Playing yang terpisah di atasnya.
+4. Ganti grid “Speed dial” dan susunan banner besar dengan baris editorial musik serta carousel album/playlist.
+5. Rapikan artwork mini-player, hierarki teks, kontrol, jarak, safe area, dan perilaku saat scroll.
+6. Samakan tipografi, ketebalan ikon, radius sudut, dan animasi di seluruh halaman Home.
+
+Catatan referensi iOS 18 tersedia di [Design References](docs/DESIGN_REFERENCES.md). Salah satu pembeda penting adalah area bawah iOS 18 yang memakai bar frosted dengan bubble lagu yang sedang diputar di atasnya, bukan tiga tab dan kartu pemutar besar seperti baseline sekarang. Lihat [perbandingan iOS 18](https://appleinsider.com/inside/apple-music/vs/apple-music-ios-26-vs-ios-18-automix-liquid-glass-and-lyrics-in-your-language) dan [panduan Home Music dari Apple](https://support.apple.com/guide/iphone/get-personalized-recommendations-iph2b1748696/ios).
 
 ### Build sendiri
 

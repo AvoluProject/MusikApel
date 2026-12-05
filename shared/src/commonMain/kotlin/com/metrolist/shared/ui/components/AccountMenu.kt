@@ -173,7 +173,7 @@ fun AccountMenu(
                 Modifier
                     .width(menuWidth)
                     .heightIn(max = maxMenuHeight),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             AccountMenuContent(

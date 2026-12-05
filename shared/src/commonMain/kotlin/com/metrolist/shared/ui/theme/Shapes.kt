@@ -18,20 +18,20 @@ val MetrolistShapes =
         small = RoundedCornerShape(12.dp),
         medium = RoundedCornerShape(16.dp),
         large = RoundedCornerShape(20.dp),
-        extraLarge = RoundedCornerShape(26.dp),
+        extraLarge = RoundedCornerShape(24.dp),
     )
 
 object ComponentShapes {
-    val CardShape = RoundedCornerShape(18.dp)
-    val BottomSheetShape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)
+    val CardShape = RoundedCornerShape(16.dp)
+    val BottomSheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     val SmallThumbnailShape get() = RoundedCornerShape(uiEnhanced(4.dp, 6.dp))
     val ThumbnailShape get() = RoundedCornerShape(uiEnhanced(6.dp, 8.dp))
     val AlbumArtShape get() = RoundedCornerShape(uiEnhanced(8.dp, 12.dp))
-    val MenuExteriorShape = RoundedCornerShape(24.dp)
+    val MenuExteriorShape = RoundedCornerShape(20.dp)
     val MenuGroupShape = RoundedCornerShape(16.dp)
     val MenuItemShape = RoundedCornerShape(8.dp)
-    val SearchExteriorCornerRadius = 24.dp
-    val SearchItemCornerRadius = 10.dp
+    val SearchExteriorCornerRadius = 20.dp
+    val SearchItemCornerRadius = 6.dp
 }
 
 fun <T> uiEnhanced(

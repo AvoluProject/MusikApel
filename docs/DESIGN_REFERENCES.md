@@ -1,39 +1,21 @@
 # Design references
 
-Musik Apel uses the visual language of Apple Music on iOS 18 as a reference while retaining original project components and artwork.
+This document records the visual references used for the iOS 18-inspired direction. References identify design behavior; Musik Apel uses its own implementation and original project assets.
 
-## Official iOS 18 behavior
+## Apple Music on iOS 18
 
-1. [Apple Music for Artists — What's new in iOS 18](https://artists.apple.com/support/5487-ios-18-whats-new) documents the personalized New tab (renamed from Browse), editorial discovery, personalized mixes, and natural-language search.
-2. [Apple Support — Use the music player controls on iPhone](https://support.apple.com/guide/iphone/use-the-music-player-controls-iph676daac9b/ios) documents the MiniPlayer, Now Playing, track scrubbing, artist and album navigation, lyrics, playback destinations, and Playing Next.
-3. [Apple Support — Listen to radio stations in Music on iPhone](https://support.apple.com/guide/iphone/listen-to-radio-stations-iph0fc7cdac1/ios) documents Radio discovery and stations.
+1. [AppleInsider: Apple Music iOS 26 vs iOS 18](https://appleinsider.com/inside/apple-music/vs/apple-music-ios-26-vs-ios-18-automix-liquid-glass-and-lyrics-in-your-language) — documents the iOS 18 frosted bottom navigation area and the separate now-playing bubble above it, and contrasts those elements with the later iOS 26 glass treatment.
+2. [Apple Support: Get personalized recommendations in Music on iPhone](https://support.apple.com/guide/iphone/get-personalized-recommendations-iph2b1748696/ios) — visual reference for Home recommendations, personalized picks, recently played content, and the mini-player.
 
-## 25-screenshot audit
+## Reference points applied in update 0.2.0
 
-The supplied images are the current app screen inventory, not Apple reference screenshots. They cover:
+- Home app-bar identity now uses Listen Now / Dengarkan.
+- Speed dial is presented as a horizontal Top Picks artwork carousel.
+- Navigation exposes five destinations: Listen Now, Browse, Radio, Library, and Search.
+- The bottom dock uses a translucent surface, soft border, and consistent icon/label alignment.
+- The mini-player is separated from the dock as a rounded bubble above it.
+- The Wrapped card is moved below the primary recommendation shelves.
 
-- Listen Now Home, Top Picks, recent mixes, and the dedicated Top Picks list.
-- Voice recognition and recording state.
-- Now Playing, volume, video player, and full-screen lyrics.
-- Sleep timer and queue / Up Next.
-- Artist profile, artist context menu, album details, and New.
-- Radio, Library, Search entry, search results, and filters.
-- Account menu, listening statistics, integrations, Settings, and Appearance.
+## Baseline review
 
-## iOS 18 comparison checklist
-
-- Five destinations: Listen Now, New, Radio, Library, and Search.
-- Large primary titles and a music-first content hierarchy.
-- Personalized Top Picks and Recently Played rows.
-- A translucent floating bottom dock with the MiniPlayer clearly separated above it.
-- A rounded-square album-art MiniPlayer that opens full Now Playing.
-- A clean Now Playing layout with artwork, timeline, transport controls, lyrics, and Playing Next.
-- Synced lyrics retain their timing and word-level highlighting.
-- New and Radio retain live content and existing item interactions.
-
-## Implementation constraints
-
-- Keep the existing playback service, queue model, caches, search state, and lyric timing engine.
-- Change presentation and navigation labels, not underlying playback contracts.
-- Do not bundle Apple-owned logos or artwork. Musik Apel uses its own mark and stream/user artwork.
-- Retain GPL-3.0 and required third-party notices in the repository.
+The user-provided baseline screenshot has a “Beranda” title, mood chips, a large Wrapped promotion, a three-column “Speed dial” grid, a large opaque mini-player card, and three navigation destinations. This differs from the iOS 18 reference in both information hierarchy and bottom navigation composition. Update 0.2.0 addresses the Home recommendation grid and persistent bottom controls. The next comparison pass should focus on the full Now Playing screen, lyrics, Library, Search, and detail pages.
