@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --single-branch --branch musik-apel/ios18-rebuild \
+          git clone --depth 1 --recurse-submodules --shallow-submodules --single-branch --branch musik-apel/ios18-rebuild \
             https://github.com/AvoluProject/Metrolist.git "$RUNNER_TEMP/musik-apel-source"
           rsync -a --delete --exclude='.git' "$RUNNER_TEMP/musik-apel-source/" ./
 
@@ -42,6 +42,15 @@ jobs:
               1,
           )
           workflow.write_text(text)
+
+          readme = Path("README.md")
+          if readme.exists():
+              readme.write_text(
+                  readme.read_text().replace(
+                      "https://github.com/AvoluProject/Metrolist/actions",
+                      "https://github.com/AvoluProject/MusikApel/actions",
+                  )
+              )
           PY
 
           git config user.name "github-actions[bot]"
