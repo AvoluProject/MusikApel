@@ -355,10 +355,10 @@ import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
 import com.metrolist.shared.ui.navigation.NavSharedTransitionLayout
 import com.metrolist.shared.ui.navigation.NavigationDestination
-import com.metrolist.shared.ui.navigation.Navigator
-import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.MusikApelBrowseRoute
 import com.metrolist.shared.ui.navigation.MusikApelRadioRoute
+import com.metrolist.shared.ui.navigation.Navigator
+import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.currentAdaptiveLayout
 import com.metrolist.shared.ui.navigation.isNavigationBar
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -495,7 +495,17 @@ fun MetrolistApp(
             onRejectPairing = AndroidDeviceConnect.manager::rejectPairing,
         )
         val initialStartRoute = remember { resolveAndPersistStartupScreen() }
-        val topLevelRoutes = remember { setOf(Screen.Home, Screen.Search, Screen.Library, Screen.EasterEgg, MusikApelBrowseRoute, MusikApelRadioRoute) }
+        val topLevelRoutes =
+            remember {
+                setOf(
+                    Screen.Home,
+                    Screen.Search,
+                    Screen.Library,
+                    Screen.EasterEgg,
+                    MusikApelBrowseRoute,
+                    MusikApelRadioRoute,
+                )
+            }
         val navigationState =
             key(navigationSaveKey) {
                 rememberNavigationState(
@@ -869,7 +879,12 @@ fun MetrolistApp(
         }
 
         LaunchedEffect(navigationState.topLevelRoute, currentRoute) {
-            if (currentRoute in topLevelScreens || currentRoute == Screen.Search || currentRoute == MusikApelBrowseRoute || currentRoute == MusikApelRadioRoute) {
+            if (
+                currentRoute in topLevelScreens ||
+                    currentRoute == Screen.Search ||
+                    currentRoute == MusikApelBrowseRoute ||
+                    currentRoute == MusikApelRadioRoute
+            ) {
                 topAppBarScrollBehavior.state.resetHeightOffset()
             }
         }
@@ -1632,7 +1647,11 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (displayedTopBarRoute != Screen.Home && Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens) {
+                                                    if (
+                                                        displayedTopBarRoute != Screen.Home &&
+                                                            Settings.shared.listenTogetherEnabled &&
+                                                            Screen.ListenTogether !in railScreens
+                                                    ) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
@@ -1957,7 +1976,13 @@ fun MetrolistApp(
                                         modifier =
                                             Modifier
                                                 .windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
-                                                .then(if (useFloatingNavBar) Modifier.padding(horizontal = 10.dp, vertical = 5.dp) else Modifier)
+                                                .then(
+                                                    if (useFloatingNavBar) {
+                                                        Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                                    } else {
+                                                        Modifier
+                                                    },
+                                                )
                                                 .semantics {
                                                     customActions =
                                                         listOf(
