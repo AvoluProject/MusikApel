@@ -2574,6 +2574,7 @@ fun resolveAndPersistStartupScreen(): Screen {
 fun NavKey.isVisibleNavigationScreen(): Boolean =
     when (this) {
         Screen.Home, Screen.Search, Screen.Library, Screen.EasterEgg -> true
+        MusikApelBrowseRoute, MusikApelRadioRoute -> true
         else -> false
     }
 
