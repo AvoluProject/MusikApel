@@ -35,11 +35,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.browse
 import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.mysterious_fourth_tab
+import com.metrolist.shared.generated.resources.radio
 import com.metrolist.shared.generated.resources.recognize_nearby_music
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.settings
@@ -52,6 +54,9 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.AdaptiveLayout
 import com.metrolist.shared.ui.navigation.AdaptiveNavigationItem
 import com.metrolist.shared.ui.navigation.AdaptiveNavigationScaffold
+import com.metrolist.shared.ui.navigation.MUSIK_APEL_RADIO_ID
+import com.metrolist.shared.ui.navigation.MusikApelBrowseRoute
+import com.metrolist.shared.ui.navigation.MusikApelRadioRoute
 import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
 import com.metrolist.shared.ui.navigation.NavigationState
 import com.metrolist.shared.ui.navigation.Navigator
@@ -68,9 +73,10 @@ import kotlin.time.Duration.Companion.milliseconds
 val Screen.labelRes: StringResource?
     get() =
         when (this) {
-            Screen.Home -> Res.string.home
+            Screen.Home -> Res.string.listen_now
             Screen.Library -> Res.string.filter_library
             Screen.Search -> Res.string.search
+            is Screen.Browse -> if (browseId == MUSIK_APEL_RADIO_ID) Res.string.radio else Res.string.browse
             Screen.EasterEgg -> Res.string.mysterious_fourth_tab
             Screen.Settings -> Res.string.settings
             Screen.History -> Res.string.menu_history
@@ -85,6 +91,7 @@ val Screen.icon: ImageVector?
             Screen.Home -> MetrolistIcons.Outlined.Home
             Screen.Library -> MetrolistIcons.Outlined.LibraryMusic
             Screen.Search -> MetrolistIcons.Outlined.Search
+            is Screen.Browse -> if (browseId == MUSIK_APEL_RADIO_ID) MetrolistIcons.Outlined.Radio else MetrolistIcons.Outlined.NewReleases
             Screen.Settings -> MetrolistIcons.Outlined.Settings
             Screen.History -> MetrolistIcons.Outlined.History
             Screen.Statistics -> MetrolistIcons.Outlined.SsidChart
@@ -98,6 +105,7 @@ val Screen.iconFilled: ImageVector?
             Screen.Home -> MetrolistIcons.Filled.Home
             Screen.Library -> MetrolistIcons.Filled.LibraryMusic
             Screen.Search -> MetrolistIcons.Filled.Search
+            is Screen.Browse -> if (browseId == MUSIK_APEL_RADIO_ID) MetrolistIcons.Filled.Radio else MetrolistIcons.Filled.NewReleases
             Screen.EasterEgg -> MetrolistIcons.Filled.QuestionMark
             Screen.Settings -> MetrolistIcons.Filled.Settings
             Screen.History -> MetrolistIcons.Filled.History
@@ -253,6 +261,8 @@ fun MetrolistNavigationScaffold(
 private fun floatingNavigationItems(): List<Screen> =
     buildList {
         if (Settings.shared.showBottomNavHome) add(Screen.Home)
+        add(MusikApelBrowseRoute)
+        add(MusikApelRadioRoute)
         if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
         if (Settings.shared.showBottomNavSearch) add(Screen.Search)
         if (isEmpty()) add(Screen.EasterEgg)
@@ -261,6 +271,8 @@ private fun floatingNavigationItems(): List<Screen> =
 private fun visibleNavigationItems(): List<Screen> =
     buildList {
         if (Settings.shared.showBottomNavHome) add(Screen.Home)
+        add(MusikApelBrowseRoute)
+        add(MusikApelRadioRoute)
         if (Settings.shared.showBottomNavSearch) add(Screen.Search)
         if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
         if (isEmpty()) add(Screen.EasterEgg)
