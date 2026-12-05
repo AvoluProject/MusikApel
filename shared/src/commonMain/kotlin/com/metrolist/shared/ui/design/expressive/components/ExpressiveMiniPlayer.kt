@@ -96,8 +96,8 @@ import com.metrolist.shared.ui.tv.tvFocusHighlight
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
-val ExpressiveMiniPlayerHeight = 64.dp
-private val ExpressiveMiniPlayerCornerRadius = 32.dp
+val ExpressiveMiniPlayerHeight = 60.dp
+private val ExpressiveMiniPlayerCornerRadius = 20.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -132,7 +132,7 @@ fun ExpressiveMiniPlayer(
     val buttons = settings.expressiveMiniPlayerButtons
     val haptics = rememberMetrolistHaptics()
     val scheme = MaterialTheme.colorScheme
-    val containerColor = scheme.surfaceContainerHigh
+    val containerColor = scheme.surfaceContainerHigh.copy(alpha = 0.93f)
     val onContainer = scheme.onSurface
     val artworkShape = if (settings.expressiveMiniPlayerCookieArtwork) currentSongArtworkShape() else CircleShape
     val marquee = rememberTrackMarquee(song.id, active, 3_000L)
@@ -202,10 +202,10 @@ fun ExpressiveMiniPlayer(
                     },
                 ),
         onClick = onExpand,
-        cornerRadius = 16.dp,
+        cornerRadius = ExpressiveMiniPlayerCornerRadius,
         expressive = false,
         color = containerColor,
-        elevation = 7.dp,
+        elevation = 9.dp,
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 10.dp, end = 12.dp)) {
             val controlsMaxWidth = maxWidth * 0.5f
