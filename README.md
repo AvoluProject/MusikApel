@@ -62,22 +62,22 @@ This is the foundation only. It does not mean the Home screen or full app is pix
 | Area | Current status |
 |---|---|
 | Initial player and theme foundation | First pass implemented |
-| Home / Listen Now layout | Needs a substantial redesign |
-| iOS 18 five-tab navigation | Not implemented yet |
-| Frosted bottom dock and floating mini-player bubble | Not implemented yet |
-| Full Now Playing and lyrics presentation | Needs further refinement |
-| Visual similarity estimate | **About 20%** |
+| Home / Listen Now layout | First redesign pass: Top Picks carousel; Wrapped moved below recommendations |
+| iOS 18 five-tab navigation | Implemented: Listen Now, Browse, Radio, Library, Search |
+| Frosted bottom dock and floating mini-player bubble | Implemented: translucent dock and separate rounded player bubble |
+| Full Now Playing and lyrics presentation | Still needs deeper refinement |
+| Visual similarity estimate | **About 36%** |
 
 The current baseline screenshot still shows an Android-style Home page: a “Beranda” header, mood chips, a large Wrapped banner, a three-column “Speed dial” tile grid, an opaque mini-player card, and three bottom tabs. That is useful as a starting point, but it is **not yet close to the iOS 18 reference**.
 
-The next visual milestone is planned as one coordinated batch:
+Update 0.2.0 applies the first large Home/navigation batch:
 
-1. Rebuild Home around a large “Listen Now” title, profile action, personalized picks, and recently played content.
-2. Replace the three-tab navigation with the five-section iOS 18 structure: Listen Now, Browse, Radio, Library, and Search.
-3. Create the frosted bottom navigation surface and the separate floating now-playing bubble.
-4. Replace the “Speed dial” grid and oversized promo-card arrangement with editorial music rows and album/playlist carousels.
-5. Refine mini-player artwork, text hierarchy, controls, spacing, safe areas, and scroll behavior.
-6. Apply consistent typography, icon weight, corner radii, and motion across the Home experience.
+1. Home is labelled “Listen Now” and retains the existing personalized feed.
+2. The Speed dial grid becomes a horizontal Top Picks artwork carousel while preserving item clicks and long-press actions.
+3. The Wrapped card is moved below the recommendation shelves so it no longer dominates the first screen.
+4. The bottom navigation now exposes Listen Now, Browse, Radio, Library, and Search. Browse and Radio reuse the existing Browse screen and repository.
+5. The bottom dock uses a lighter translucent surface, a fine border, and more compact tab proportions.
+6. The mini-player receives more breathing room above the dock and a more rounded, floating-bubble presentation.
 
 The iOS 18 reference notes are documented in [Design References](docs/DESIGN_REFERENCES.md). In particular, the iOS 18 bottom area uses a frosted bar with a now-playing bubble above it, rather than the current three-tab bar and large opaque player card. See the [iOS 18 comparison](https://appleinsider.com/inside/apple-music/vs/apple-music-ios-26-vs-ios-18-automix-liquid-glass-and-lyrics-in-your-language) and [Apple's Music Home guide](https://support.apple.com/guide/iphone/get-personalized-recommendations-iph2b1748696/ios).
 
@@ -120,7 +120,7 @@ A debug APK is intended for testing. It is not a signed production release.
 2. Select **Android Cloud Build**.
 3. Choose **Run workflow**.
 
-The workflow also supports version tags beginning with `v`. It does not build on every ordinary commit. This is intentional: group a complete design batch first, then trigger one verification and APK build.
+The workflow supports manual runs, version tags beginning with `v`, and pushes to `main`. To avoid repeated expensive builds, group related UI work into one batch and push or merge it as one commit.
 
 The latest successful baseline build is available in [GitHub Actions run #3](https://github.com/AvoluProject/MusikApel/actions/runs/47515840726). Its `MusikApel-debug` artifact is about 47.4 MB and is retained by GitHub for a limited period.
 
@@ -190,7 +190,7 @@ Ini baru fondasi. Bukan berarti Home atau seluruh aplikasi sudah pixel-perfect.
 | Navigasi lima tab iOS 18 | Belum diterapkan |
 | Dock bawah frosted glass dan mini-player bubble | Belum diterapkan |
 | Now Playing dan tampilan lirik penuh | Masih perlu disempurnakan |
-| Estimasi kemiripan visual | **Sekitar 20%** |
+| Estimasi kemiripan visual | **Sekitar 36%** |
 
 Screenshot baseline saat ini masih memperlihatkan Beranda bergaya Android: judul “Beranda”, chip suasana, banner Wrapped besar, grid tiga kolom “Speed dial”, mini-player berbentuk kartu solid, dan tiga tab bawah. Ini bisa menjadi titik awal, tetapi **belum mendekati referensi iOS 18**.
 
