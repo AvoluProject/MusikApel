@@ -247,10 +247,10 @@ fun FullscreenPlayerContent(
                         contentDescription = stringResource(Res.string.album_art),
                         modifier =
                             Modifier
-                                .fillMaxWidth(if (isSplitScreen) 1f else 0.8f)
+                                .fillMaxWidth(if (isSplitScreen) 1f else 0.84f)
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(uiEnhanced(16.dp, 28.dp)))
-                                .shadow(24.dp, RoundedCornerShape(uiEnhanced(16.dp, 28.dp))),
+                                .clip(RoundedCornerShape(uiEnhanced(18.dp, 30.dp)))
+                                .shadow(28.dp, RoundedCornerShape(uiEnhanced(18.dp, 30.dp))),
                         contentScale = ContentScale.Crop,
                     )
                 }
