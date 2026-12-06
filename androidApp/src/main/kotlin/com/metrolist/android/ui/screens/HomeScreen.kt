@@ -296,9 +296,10 @@ fun HomeScreen(
                 if (!isTv) {
                     item(key = "sonora_home_header") {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 20.dp, vertical = 18.dp),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 20.dp, vertical = 18.dp),
                             verticalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Text(
