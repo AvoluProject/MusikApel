@@ -1,7 +1,7 @@
-<!-- Musik Apel project README -->
+<!-- Sonora project README -->
 <div align="center">
-  <img src="assets/musik-apel-mark.svg" width="112" height="112" alt="Musik Apel soundmark" />
-  <h1>Musik Apel</h1>
+  <img src="assets/sonora-mark.svg" width="112" height="112" alt="Sonora soundmark" />
+  <h1>Sonora</h1>
   <p><strong>A thoughtful music experience, shaped by the visual language of Apple Music on iOS 18.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" alt="Android" />
@@ -24,9 +24,9 @@
 
 ## English
 
-### What is Musik Apel?
+### What is Sonora?
 
-**Musik Apel** is an independent, open-source Android music app project focused on a carefully crafted, iOS 18-inspired music interface. The aim is not to make a skin that merely changes colors: navigation, content hierarchy, player surfaces, motion, typography, and lyrics should feel like one coherent product.
+**Sonora** is an independent, open-source Android music app project focused on a carefully crafted, iOS 18-inspired music interface. The aim is not to make a skin that merely changes colors: navigation, content hierarchy, player surfaces, motion, typography, and lyrics should feel like one coherent product.
 
 The project keeps the existing music playback foundation and concentrates development effort on the experience around it. It is not affiliated with, endorsed by, or an official product of Apple.
 
@@ -51,7 +51,7 @@ The first pass touched **10 application source files**, **2 app/build configurat
 7. Player action row spacing and touch-target refinements.
 8. Lyrics typography refinement without changing synchronization timing.
 9. Shared shape-radius and motion defaults.
-10. Musik Apel app identity and initial cloud-build setup.
+10. Sonora app identity and initial cloud-build setup.
 
 This is the foundation only. It does not mean the Home screen or full app is pixel-perfect.
 
@@ -136,11 +136,11 @@ Contributions are welcome. Before opening a pull request:
 
 ### License and project identity
 
-Musik Apel is distributed under **GNU GPL v3.0**. The full license text is in [LICENSE](LICENSE). Preserve copyright and license notices when redistributing source or modified versions.
+Sonora is distributed under **GNU GPL v3.0**. The full license text is in [LICENSE](LICENSE). Preserve copyright and license notices when redistributing source or modified versions.
 
 The project is based on an existing GPL-3.0 open-source music client; its upstream credit is kept briefly in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-**Musik Apel™** and the custom soundmark are project identifiers of **AvoluProject**. The ™ symbol denotes an asserted, unregistered project mark; it does not claim formal trademark registration. Apple, Apple Music, and iOS are trademarks of Apple Inc. and are referenced only to describe the design inspiration. Musik Apel is an independent project.
+**Sonora™** and the custom soundmark are project identifiers of **AvoluProject**. The ™ symbol denotes an asserted, unregistered project mark; it does not claim formal trademark registration. Apple, Apple Music, and iOS are trademarks of Apple Inc. and are referenced only to describe the design inspiration. Sonora is an independent project.
 
 ---
 
@@ -148,9 +148,9 @@ The project is based on an existing GPL-3.0 open-source music client; its upstre
 
 ## Bahasa Indonesia
 
-### Tentang Musik Apel
+### Tentang Sonora
 
-**Musik Apel** adalah proyek aplikasi musik Android open-source independen yang berfokus pada antarmuka terinspirasi Apple Music iOS 18. Tujuannya bukan sekadar mengganti warna agar terlihat seperti iPhone. Navigasi, susunan konten, pemutar, animasi, tipografi, dan lirik harus terasa sebagai satu produk yang konsisten.
+**Sonora** adalah proyek aplikasi musik Android open-source independen yang berfokus pada antarmuka terinspirasi Apple Music iOS 18. Tujuannya bukan sekadar mengganti warna agar terlihat seperti iPhone. Navigasi, susunan konten, pemutar, animasi, tipografi, dan lirik harus terasa sebagai satu produk yang konsisten.
 
 Fondasi pemutaran musik yang sudah ada tetap dipertahankan. Pengembangan difokuskan pada pengalaman pengguna dan tampilan di sekelilingnya. Proyek ini tidak berafiliasi dengan, tidak disponsori oleh, dan bukan produk resmi Apple.
 
@@ -175,7 +175,7 @@ Tahap pertama menyentuh **10 file source aplikasi**, **2 file konfigurasi aplika
 7. Jarak antar tombol dan area sentuh pada baris aksi player.
 8. Tipografi lirik, tanpa mengubah timing sinkronisasi.
 9. Radius bentuk dan motion default yang lebih konsisten.
-10. Identitas aplikasi Musik Apel dan konfigurasi awal cloud build.
+10. Identitas aplikasi Sonora dan konfigurasi awal cloud build.
 
 Ini baru fondasi. Bukan berarti Home atau seluruh aplikasi sudah pixel-perfect.
 
@@ -260,11 +260,11 @@ Kontribusi terbuka untuk siapa pun. Sebelum membuat pull request:
 
 ### Lisensi dan identitas proyek
 
-Musik Apel menggunakan **GNU GPL v3.0**. Teks lisensi lengkap tersedia di [LICENSE](LICENSE). Pertahankan pemberitahuan hak cipta dan lisensi saat membagikan source atau versi modifikasi.
+Sonora menggunakan **GNU GPL v3.0**. Teks lisensi lengkap tersedia di [LICENSE](LICENSE). Pertahankan pemberitahuan hak cipta dan lisensi saat membagikan source atau versi modifikasi.
 
 Proyek ini dibangun dari fondasi klien musik open-source berlisensi GPL-3.0; kredit upstream dicantumkan secara singkat di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-**Musik Apel™** dan soundmark khusus proyek merupakan identitas proyek **AvoluProject**. Simbol ™ menunjukkan klaim sebagai merek proyek yang belum terdaftar secara resmi. Apple, Apple Music, dan iOS adalah merek dagang Apple Inc. dan hanya disebut untuk menjelaskan inspirasi desain. Musik Apel adalah proyek independen.
+**Sonora™** dan soundmark khusus proyek merupakan identitas proyek **AvoluProject**. Simbol ™ menunjukkan klaim sebagai merek proyek yang belum terdaftar secara resmi. Apple, Apple Music, dan iOS adalah merek dagang Apple Inc. dan hanya disebut untuk menjelaskan inspirasi desain. Sonora adalah proyek independen.
 
 ---
 
