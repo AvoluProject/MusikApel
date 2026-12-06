@@ -82,7 +82,6 @@ import com.metrolist.shared.generated.resources.error_occurred
 import com.metrolist.shared.generated.resources.home_load_failed
 import com.metrolist.shared.generated.resources.home_offline_empty
 import com.metrolist.shared.generated.resources.listen_now
-import com.metrolist.shared.generated.resources.sonora_home_tagline
 import com.metrolist.shared.generated.resources.no_playable_items
 import com.metrolist.shared.generated.resources.pin_to_speed_dial
 import com.metrolist.shared.generated.resources.player_not_ready
@@ -90,6 +89,7 @@ import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.refresh
 import com.metrolist.shared.generated.resources.refreshing
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.sonora_home_tagline
 import com.metrolist.shared.generated.resources.try_again
 import com.metrolist.shared.generated.resources.unpin_from_speed_dial
 import com.metrolist.shared.model.BrowseItem
