@@ -4,6 +4,7 @@ package com.metrolist.shared.ui.navigation
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -37,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -49,8 +51,8 @@ import com.metrolist.shared.ui.components.focusOutline
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
-private val FloatingBarHeight = 70.dp
-private val FloatingBarCornerRadius = 24.dp
+private val FloatingBarHeight = 72.dp
+private val FloatingBarCornerRadius = 26.dp
 
 @Composable
 internal fun <T> FloatingNavigation(
@@ -107,18 +109,18 @@ private fun <T> FloatingNavigationBar(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(ShortNavigationBarDefaults.windowInsets)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth().height(FloatingBarHeight),
             shape = RoundedCornerShape(FloatingBarCornerRadius),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = 10.dp,
-            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)),
+            shadowElevation = 14.dp,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f)),
         ) {
             Row(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 5.dp),
+                modifier = Modifier.fillMaxSize().padding(horizontal = 7.dp, vertical = 5.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -143,7 +145,7 @@ private fun <T> FloatingNavigationItem(
     modifier: Modifier = Modifier,
 ) {
     val indicator by animateColorAsState(
-        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f) else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
+        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
         label = "appleTabIndicator",
     )
     val contentColor by animateColorAsState(
@@ -151,12 +153,18 @@ private fun <T> FloatingNavigationItem(
         label = "appleTabContent",
     )
 
+    val iconScale by animateFloatAsState(
+        targetValue = if (selected) 1.08f else 1f,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 620f),
+        label = "sonoraTabIconScale",
+    )
+
     Column(
         modifier = modifier
-            .height(60.dp)
-            .clip(RoundedCornerShape(17.dp))
+            .height(62.dp)
+            .clip(RoundedCornerShape(18.dp))
             .background(indicator)
-            .focusOutline(RoundedCornerShape(17.dp))
+            .focusOutline(RoundedCornerShape(18.dp))
             .selectable(
                 selected = selected,
                 onClick = onClick,
@@ -172,7 +180,7 @@ private fun <T> FloatingNavigationItem(
             imageVector = if (selected) item.selectedIcon else item.icon,
             contentDescription = null,
             tint = contentColor,
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(22.dp).graphicsLayer { scaleX = iconScale; scaleY = iconScale },
         )
         Text(
             text = item.label,
